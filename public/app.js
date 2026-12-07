@@ -1,6 +1,7 @@
-/* app.js – Vattenvägen. Vatten som lösningsmedel och transportör,
-   kemi åk 7–9 (Lgr22 KE.7-9.1.3). Allt ritas i kod, ingen bildfil och ingen
-   talsyntes – bara förinspelade mp3-filer via window.__rost. */
+/* app.js – Stadens vatten. Tekniska system i staden: vatten, avlopp och
+   återvinning, och hur de förändrats över tid. Teknik åk 4–6 (Lgr22 TK.4-6.1.1).
+   Allt ritas i kod, ingen bildfil och ingen talsyntes – bara förinspelade
+   mp3-filer via window.__rost. */
 (function () {
 'use strict';
 const D = window.LF;
