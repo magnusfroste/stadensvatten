@@ -340,6 +340,7 @@ function startaBild(tyst) {
   $('#fragText').textContent = u.q;
   $('#svarText').textContent = '';
   $('#svarText').className = '';
+  $('#nastarad').hidden = true;
   const kk = $('#kotte');
   kk.innerHTML = kotten('tanker');
   kk.className = '';
@@ -387,7 +388,7 @@ function tryck(k, b) {
     skicka('round_done', Math.round(((S.niva * 5 + S.i + 1) / D.ANTAL) * 100));
     visaPrickar();
     layout();
-    setTimeout(function () { if (S.klar) stegaVidare(); }, 2400);
+    visaNasta();
     return;
   }
   S.fel += 1;
@@ -409,7 +410,14 @@ function tryck(k, b) {
   if (ratt) ratt.classList.add('pulse');
   visaPrickar();
   layout();
-  setTimeout(function () { if (S.klar) stegaVidare(); }, 2800);
+  visaNasta();
+}
+
+/* Nästa: rösten får läsa klart förklaringen tills eleven trycker. Ingen klocka går vidare. */
+function visaNasta() {
+  $('#nastarad').hidden = false;
+  layout();
+  $('#nasta').scrollIntoView({ block: 'nearest' });
 }
 
 function stegaVidare() {
@@ -443,6 +451,11 @@ function init() {
   duk = $('#duk'); ctx = duk.getContext('2d'); scen = $('#scen');
   $('#startkotte').innerHTML = kotten('glad');
   $('#spela').addEventListener('click', starta);
+  $('#nasta').addEventListener('click', function () {
+    if (!S.klar || $('#nastarad').hidden) return;
+    $('#nastarad').hidden = true;
+    stegaVidare();
+  });
   $('#ljud').addEventListener('click', function () {
     S.ljud = !S.ljud;
     this.textContent = S.ljud ? '🔊' : '🔇';
